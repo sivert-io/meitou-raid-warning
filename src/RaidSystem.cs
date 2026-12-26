@@ -34,6 +34,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     internal static volatile RaidView Published = RaidView.Empty;
 
     readonly Dictionary<string, Queue<(double Hour, float Left)>> _pace = [];
+    readonly Dictionary<string, Queue<(double Hour, float Away, bool Near)>> _headway = [];
     readonly Dictionary<string, float> _trips = [];     // the road length of a planned raid, found once
     long _next;
     bool _failed;
@@ -42,6 +43,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     {
         _next = 0;
         _pace.Clear();
+        _headway.Clear();
         _trips.Clear();
         Published = RaidView.Empty;
     }
@@ -96,6 +98,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
             }
         }
         foreach (string gone in _pace.Keys.Where(k => !seen.Contains(k)).ToList()) _pace.Remove(gone);
+        foreach (string gone in _headway.Keys.Where(k => !seen.Contains(k)).ToList()) _headway.Remove(gone);
         foreach (string gone in _trips.Keys.Where(k => !seen.Contains(k)).ToList()) _trips.Remove(gone);
         visits.Sort((a, b) => a.Hours != b.Hours ? a.Hours.CompareTo(b.Hours) : string.CompareOrdinal(a.Key, b.Key));
         return new RaidView(visits, world.Buildings.Towns.Count(t => t.Owner == me) > 1);
@@ -105,8 +108,8 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     // fights, and then the pace they've kept lately says more
     double HoursLeft(PopulationSystem raids, string key, double now, Platoon leader, Vector2 town, float edge, CampaignData c, out bool held)
     {
-        held = false;
         bool far = leader.State == PlatoonState.Unloaded;
+        held = Stuck(key, now, Vector2.Distance(leader.Position, town), !far);
         float left = MathF.Max(0, (far && leader.RouteGoal == town ? Length(leader.Position, leader.Route, leader.RouteStep, town) : Vector2.Distance(leader.Position, town)) - edge);
         if (far)
         {
@@ -117,9 +120,19 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
         past.Enqueue((now, left));
         while (past.Count > 1 && now - past.Peek().Hour > PaceHours) past.Dequeue();
         var first = past.Peek();
-        held = now - first.Hour > PaceHours * 0.8 && (first.Left - left) / (now - first.Hour) < NearPace * HeldPace;
         double pace = now - first.Hour > PaceHours / 4 ? (first.Left - left) / (now - first.Hour) : NearPace;
         return left / Math.Max(pace, NearPace * SlowestPace);
+    }
+
+    // Whether they've been getting nowhere. At the edge of the loaded world the game can switch them between near and far over and over, so this
+    // looks at both. A road that winds far away doesn't count
+    bool Stuck(string key, double now, float away, bool near)
+    {
+        if (!_headway.TryGetValue(key, out var past)) _headway[key] = past = new();
+        past.Enqueue((now, away, near));
+        while (past.Count > 1 && now - past.Peek().Hour > PaceHours) past.Dequeue();
+        var first = past.Peek();
+        return now - first.Hour > PaceHours * 0.8 && past.Any(p => p.Near) && (first.Away - away) / (now - first.Hour) < NearPace * HeldPace;
     }
 
     // The last stretch is slower when your base is in the world, since they walk it for real

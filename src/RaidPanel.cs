@@ -94,7 +94,7 @@ sealed class RaidPanel(ModContext context)
                 if (i > 0) canvas.Rule(plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s, soft: true);
                 Row(canvas, all[i], view.ManyTowns, plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s);
             }
-            if (more > 0) canvas.Text($"and {more} more", plate.X + Pad * s, plate.Y + (rows * RowH + 2) * s, 11, canvas.Tokens.Greyed);
+            if (more > 0) canvas.Text($"and {more} more", plate.X + Pad * s, plate.Y + (rows * RowH + 2) * s, 11, canvas.Tokens.GreyedBright);
         }
         finally { canvas.EndScrollWell(); }
     }
