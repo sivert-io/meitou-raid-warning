@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>RaidWarning</AssemblyName>
+    <!-- Names, routes and the camera are only reachable this way -->
+    <MeitouPublicized>true</MeitouPublicized>
+    <RootNamespace>RaidWarning</RootNamespace>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Match the installed game's version -->
+    <PackageReference Include="Meitou.References" Version="0.39.0" />
+  </ItemGroup>
+</Project>

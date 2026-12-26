@@ -1,0 +1,84 @@
+[h1]Raid Warning[/h1]
+Shows who's coming to your base, how many there are and when they get there.
+
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.39.0 and 0.45.0.
+
+[hr][/hr]
+
+[h2]Install[/h2]
+[olist]
+[*]Get [url=https://github.com/VlcekM/MeitouClient]Meitou[/url] if you don't have it. This mod does nothing in normal Kenshi.
+[*]Subscribe here.
+[*]Turn on [b]RaidWarning[/b] in the Meitou launcher's mod list.
+[*]Start with [b]Play[/b] and load your save. Don't use Continue the first time: it loads the mods your save was made with, so this one won't be on.
+[/olist]
+
+[hr][/hr]
+
+[h2]Features[/h2]
+[list]
+[*][b]Shows who's coming.[/b] Who they are, how many, where they come from and when they get to you.
+[*][b]Warns you early.[/b] Raids show up before they've even set off, up to 24 in-game hours early.
+[*][b]Warns you again.[/b] A horn sounds when a raid sets off, and again when it's close.
+[*][b]Shows visitors too.[/b] Traders and others who come in peace are in the list as well. They never make a sound, and you can turn them off.
+[*][b]Only looks.[/b] The same raids come at the same time as without the mod.
+[/list]
+
+[hr][/hr]
+
+[h2]How to use it[/h2]
+[h3]1. Look in the top right corner[/h3]
+There's nothing to open. The list shows up when somebody is heading for your base. The time is in-game time. Hold the mouse over it to see how long that is in real minutes.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/rw_1_list.jpg[/img]
+
+[h3]2. See them before they leave[/h3]
+Raids are in the list before they set off. You don't see how many they are until they're on the road.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/rw_2_plan.jpg[/img]
+
+[h3]3. Get a second warning[/h3]
+When a raid is 2 in-game hours away the horn sounds again, the time turns red and you get a message. If you have my Alarm Bell mod too, the message reminds you to ring it.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/rw_3_message.jpg[/img]
+
+[h3]4. Go and have a look[/h3]
+Click [b]Show[/b] and the camera goes to them. Click [b]Hide[/b] to take one off the list. It comes back when it sets off, and when it's close.
+[img]https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/rw_4_show.jpg[/img]
+
+Under [b]Settings, Mods[/b] you can change how early raids show up and when you get the second warning, or turn off the horn. You can also have the game go back to normal speed when a raid is close.
+
+[hr][/hr]
+
+[h2]Good to know[/h2]
+[list]
+[*]The time is a good guess. Near your base raiders walk around walls and cliffs, so it can shift a little.
+[*]It needs the Meitou interface, not the classic one.
+[*]It saves nothing, so you can remove it whenever you like.
+[/list]
+
+[hr][/hr]
+
+[h2]Something not working?[/h2]
+[list]
+[*]Check that the mod is on in the launcher, and that you started with Play.
+[*]No list? Then nobody is on their way right now. It shows up by itself.
+[*]No [b]Show[/b] button? They're still too far from your people for the camera to go there.
+[*]Still stuck? Leave a comment with your Meitou version and what you see. A screenshot helps a lot. You can also [url=https://github.com/sivert-io/meitou-raid-warning/issues]report it on GitHub[/url].
+[/list]
+
+[hr][/hr]
+
+[h2]My other mods[/h2]
+Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187]Get them all in one collection.[/url]
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914578]Meitou Work Manager[/url][/b]: Puts everyone in your base on the job they're best at.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914152][img]https://raw.githubusercontent.com/sivert-io/meitou-alt-overview/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914152]Meitou Alt Overview[/url][/b]: Hold Alt to see what every farm and machine is doing.
+
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666][img]https://raw.githubusercontent.com/sivert-io/meitou-recruit/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3859914666]Meitou Recruit[/url][/b]: Pay people to join, or turn your prisoners into recruits.
+
+[hr][/hr]
+
+Full guide and source: [url=https://github.com/sivert-io/meitou-raid-warning]github.com/sivert-io/meitou-raid-warning[/url]
+Unofficial. The Meitou team didn't make it and doesn't endorse it.
