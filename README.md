@@ -16,7 +16,9 @@ An unofficial community mod for [Meitou](https://github.com/VlcekM/MeitouClient)
 
 1. [Subscribe on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3863589442).
 2. Enable **RaidWarning** in the Meitou launcher's mod list.
-3. Start with **Play** and load your save. **Continue** loads the mods the save was made with, so a newly enabled mod won't load.
+3. Click **Main menu** in the launcher and load your save from there. Don't use **Continue** the first time. It loads the mods your save was made with, so this one won't be on.
+
+![Main menu in the Meitou launcher, next to Continue](images/launcher.jpg)
 
 Steam keeps it up to date.
 
@@ -25,7 +27,7 @@ Steam keeps it up to date.
 
 1. Download **RaidWarning.zip** from the [latest release](https://github.com/sivert-io/meitou-raid-warning/releases/latest).
 2. Unzip it into Kenshi's `mods` folder, so you get `Kenshi\mods\RaidWarning\RaidWarning.dll`. With Steam that's usually `C:\Program Files (x86)\Steam\steamapps\common\Kenshi\mods`.
-3. Enable it and start with **Play**, as above.
+3. Enable it and start with **Main menu**, as above.
 
 To update, close the game and unzip the new release over the old folder. The game locks the mod while it runs.
 
@@ -66,7 +68,7 @@ Under **Settings, Mods** you can change how early raids show up and when you get
 
 ## Something not working?
 
-- Check that the mod is on in the launcher, and that you started with **Play**.
+- Check that the mod is on in the launcher, and that you started with **Main menu**, not **Continue**.
 - No list? Then nobody is on their way right now. It shows up by itself.
 - No **Show** button? They're still too far from your people for the camera to go there.
 - Still stuck? [Open an issue](https://github.com/sivert-io/meitou-raid-warning/issues) with your Meitou version and what you see. A screenshot helps a lot.
