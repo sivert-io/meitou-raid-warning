@@ -3,6 +3,7 @@
     <TargetFramework>net11.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DebugType>none</DebugType>
     <AssemblyName>RaidWarning</AssemblyName>
     <!-- Names, routes and the camera are only reachable this way -->
     <MeitouPublicized>true</MeitouPublicized>
