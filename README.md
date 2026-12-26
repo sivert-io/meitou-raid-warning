@@ -6,6 +6,7 @@ Shows who's coming to your base, how many there are and when they get there.
 
 | | |
 |---|---|
+| **Website** | [mods.sivert.io/raid-warning](https://mods.sivert.io/raid-warning) |
 | **Tested on** | Meitou 0.39.0 and 0.45.0 |
 | **License** | [PolyForm Noncommercial 1.0.0](LICENSE.md) |
 
@@ -76,7 +77,7 @@ Under **Settings, Mods** you can change how early raids show up and when you get
 
 ## My other mods
 
-Each mod works on its own. [Get them all in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187)
+Each mod works on its own. [Get them all in one collection.](https://steamcommunity.com/sharedfiles/filedetails/?id=3861093187) Or see them all at [mods.sivert.io](https://mods.sivert.io).
 
 [![Meitou Work Manager](https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/banner.jpg)](https://github.com/sivert-io/meitou-work-manager)
 

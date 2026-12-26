@@ -80,5 +80,6 @@ Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetai
 
 [hr][/hr]
 
-Full guide and source: [url=https://github.com/sivert-io/meitou-raid-warning]github.com/sivert-io/meitou-raid-warning[/url]
+Guide with pictures and clips: [url=https://mods.sivert.io/raid-warning]mods.sivert.io/raid-warning[/url]
+Source: [url=https://github.com/sivert-io/meitou-raid-warning]github.com/sivert-io/meitou-raid-warning[/url]
 Unofficial. The Meitou team didn't make it and doesn't endorse it.
