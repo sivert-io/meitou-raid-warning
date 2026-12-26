@@ -1,12 +1,13 @@
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using Meitou.Data.Ui;
+using Meitou.Game.Ui.Hud;
 using Meitou.Modding;
 using Meitou.Simulation;
 
 namespace RaidWarning;
 
-// The list in the top right corner, the horn and the messages. Runs on the interface thread and reads what the simulation published. All sizes are
+// The raid list, the horn and the messages. Runs on the interface thread and reads what the simulation published. All sizes are
 // for a normal screen and get multiplied by the canvas scale
 sealed class RaidPanel(ModContext context)
 {
@@ -20,6 +21,8 @@ sealed class RaidPanel(ModContext context)
     RaidView? _heard;
     int _world = -1;
     Vector3? _goTo;
+    List<Visit> _listed = [];      // what the list shows this frame
+    bool _manyTowns;
 
     static bool Close(Visit v) => v.Stage == Stage.Here || v.Stage == Stage.Coming && v.Hours <= RaidWarningMod.Settings.CloseHours;
 
@@ -74,29 +77,56 @@ sealed class RaidPanel(ModContext context)
     static readonly Lazy<bool> Bell = new(() => AppDomain.CurrentDomain.GetAssemblies().Any(a => a.GetName().Name == "AlarmBell"));
     static bool HasBell => Bell.Value;
 
-    public void Draw(MeitouHudContext hud, IMeitouCanvas canvas)
+    public void Register()
+    {
+        try { AddMovable(); }
+        catch (Exception e) when (e is MissingMemberException or TypeLoadException)
+        {
+            // Before Meitou 0.51 the list can't be moved. It hangs on the row above the Command Dock, where it draws nothing itself
+            context.MeitouUi.AddUtilityPill("raids", 99, (hud, canvas, _) => DrawInCorner(hud, canvas));
+        }
+    }
+
+    // A panel of the game's own, so the player can move, scale and hide it with Edit HUD layout. Until then it's in the top right corner
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    void AddMovable() => context.MeitouUi.AddHudDock("raids", new MeitouDockOptions("Raid Warning", Width, 2 * RowH, HudAnchor.TopRight, -Side, Top)
+    {
+        Measure = _ => Height() is > 0 and var h ? new Vector2(Width, h) : null,
+    }, (_, canvas, rect) => Rows(canvas, rect));
+
+    // Picks what to list and says how tall that is. 0: nothing to show
+    float Height()
     {
         var view = RaidSystem.Published;
-        if (view.Visits.Count == 0) return;
-        var all = view.Visits.Where(v => Listed(v) && !_hidden.Contains(v.Key)).ToList();
-        if (all.Count == 0) return;
+        _manyTowns = view.ManyTowns;
+        _listed = view.Visits.Count == 0 ? [] : [.. view.Visits.Where(v => Listed(v) && !_hidden.Contains(v.Key))];
+        return Math.Min(_listed.Count, MostRows) * RowH + (_listed.Count > MostRows ? 20 : 0);
+    }
 
-        float s = canvas.Scale;
-        int rows = Math.Min(all.Count, MostRows), more = all.Count - rows;
-        float h = (rows * RowH + (more > 0 ? 20 : 0)) * s;
+    void DrawInCorner(MeitouHudContext hud, IMeitouCanvas canvas)
+    {
+        float s = canvas.Scale, h = Height() * s;
+        if (h == 0) return;
         var plate = new UiRect(hud.ViewportWidth - (Width + Side) * s, Top * s, Width * s, h);
         canvas.BeginScrollWell("raids", plate, h);      // takes the clicks on it, so they don't move your people
         try
         {
             canvas.Plate(plate);
-            for (int i = 0; i < rows; i++)
-            {
-                if (i > 0) canvas.Rule(plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s, soft: true);
-                Row(canvas, all[i], view.ManyTowns, plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s);
-            }
-            if (more > 0) canvas.Text($"and {more} more", plate.X + Pad * s, plate.Y + (rows * RowH + 2) * s, 11, canvas.Tokens.GreyedBright);
+            Rows(canvas, plate);
         }
         finally { canvas.EndScrollWell(); }
+    }
+
+    void Rows(IMeitouCanvas canvas, UiRect plate)
+    {
+        float s = canvas.Scale;
+        int rows = Math.Min(_listed.Count, MostRows), more = _listed.Count - rows;
+        for (int i = 0; i < rows; i++)
+        {
+            if (i > 0) canvas.Rule(plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s, soft: true);
+            Row(canvas, _listed[i], _manyTowns, plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s);
+        }
+        if (more > 0) canvas.Text($"and {more} more", plate.X + Pad * s, plate.Y + (rows * RowH + 2) * s, 11, canvas.Tokens.GreyedBright);
     }
 
     void Row(IMeitouCanvas canvas, Visit v, bool manyTowns, float x, float y, float w)

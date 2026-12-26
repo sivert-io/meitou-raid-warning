@@ -4,7 +4,7 @@ using Meitou.Simulation.Population;
 
 namespace RaidWarning;
 
-// Raid warning: a small list in the top right corner of who is on the way to your base, how many they are and when they get there
+// Raid warning: a small list of who is on the way to your base, how many they are and when they get there
 public sealed class RaidWarningMod : IMod
 {
     internal static readonly RaidWarningSettings Settings = new();
@@ -15,8 +15,7 @@ public sealed class RaidWarningMod : IMod
         context.AddSystem("raidwarning", build => new RaidSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
         var panel = new RaidPanel(context);
         context.AddFrame(panel.Frame);
-        // Last in the row above the Command Dock, where it draws nothing. The list itself goes in the corner
-        context.MeitouUi.AddUtilityPill("raids", 99, (hud, canvas, _) => panel.Draw(hud, canvas));
+        panel.Register();
     }
 }
 

@@ -58,6 +58,8 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 ![Ten minutes away, with the Show button](images/rw_4_show.jpg)
 
+**5. Put it where you like.** Is the list in the way of a minimap or something else? Go to **Settings, Interface, Edit HUD layout** and drag it anywhere. You can make it bigger or smaller there too. This needs Meitou 0.51.0 or newer.
+
 Under **Settings, Mods** you can change how early raids show up and when you get the second warning, or turn off the horn. You can also have the game go back to normal speed when a raid is close.
 
 ## Good to know

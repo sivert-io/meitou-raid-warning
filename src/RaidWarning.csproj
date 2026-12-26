@@ -9,7 +9,7 @@
     <RootNamespace>RaidWarning</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Match the installed game's version -->
-    <PackageReference Include="Meitou.References" Version="0.39.0" />
+    <!-- The movable panel needs 0.51. RaidPanel.Register has the way around it for older versions -->
+    <PackageReference Include="Meitou.References" Version="0.51.0" />
   </ItemGroup>
 </Project>
