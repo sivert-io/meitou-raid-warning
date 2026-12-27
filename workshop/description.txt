@@ -1,7 +1,7 @@
 [h1]Raid Warning[/h1]
 Shows who's coming to your base, how many there are and when they get there.
 
-[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.52.0.
+[b]Needs [url=https://github.com/VlcekM/MeitouClient]Meitou[/url][/b], the open-source Kenshi client. Tested on Meitou 0.53.0.
 
 [hr][/hr]
 
