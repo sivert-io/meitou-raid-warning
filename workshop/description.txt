@@ -88,8 +88,8 @@ Each mod works on its own. [url=https://steamcommunity.com/sharedfiles/filedetai
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589337][img]https://raw.githubusercontent.com/sivert-io/meitou-alarm-bell/main/images/banner.jpg[/img][/url]
 [b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589337]Meitou Alarm Bell[/url][/b]: Ring a bell when raiders come. Fighters take their posts, everyone else hides.
 
-[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589554][img]https://raw.githubusercontent.com/sivert-io/meitou-outfitter/main/images/banner.jpg[/img][/url]
-[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589554]Meitou Outfitter[/url][/b]: One click, and everyone puts on the best gear you own.
+[url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589554][img]https://raw.githubusercontent.com/sivert-io/meitou-auto-equip/main/images/banner.jpg[/img][/url]
+[b][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3863589554]Meitou Auto Equip[/url][/b]: One click, and everyone puts on the best gear you own.
 
 [hr][/hr]
 

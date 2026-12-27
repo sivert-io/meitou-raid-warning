@@ -111,6 +111,6 @@ Each mod works on its own. [Get them all in one collection.](https://steamcommun
 
 **[Meitou Alarm Bell](https://github.com/sivert-io/meitou-alarm-bell)**: Ring a bell when raiders come. Fighters take their posts, everyone else hides.
 
-[![Meitou Outfitter](https://raw.githubusercontent.com/sivert-io/meitou-outfitter/main/images/banner.jpg)](https://github.com/sivert-io/meitou-outfitter)
+[![Meitou Auto Equip](https://raw.githubusercontent.com/sivert-io/meitou-auto-equip/main/images/banner.jpg)](https://github.com/sivert-io/meitou-auto-equip)
 
-**[Meitou Outfitter](https://github.com/sivert-io/meitou-outfitter)**: One click, and everyone puts on the best gear you own.
+**[Meitou Auto Equip](https://github.com/sivert-io/meitou-auto-equip)**: One click, and everyone puts on the best gear you own.
