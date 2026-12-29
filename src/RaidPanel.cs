@@ -11,7 +11,7 @@ namespace RaidWarning;
 // for a normal screen and get multiplied by the canvas scale
 sealed class RaidPanel(ModContext context)
 {
-    const float Width = 370, RowH = 50, Pad = 10, Top = 64, Side = 16;
+    const float Width = 370, RowH = 50, HeadH = 25, Pad = 10, Top = 64, Side = 16;
     const int MostRows = 4;
 
     enum Told { No, Coming, Close }
@@ -100,7 +100,7 @@ sealed class RaidPanel(ModContext context)
         var view = RaidSystem.Published;
         _manyTowns = view.ManyTowns;
         _listed = view.Visits.Count == 0 ? [] : [.. view.Visits.Where(v => Listed(v) && !_hidden.Contains(v.Key))];
-        return Math.Min(_listed.Count, MostRows) * RowH + (_listed.Count > MostRows ? 20 : 0);
+        return _listed.Count == 0 ? 0 : HeadH + Math.Min(_listed.Count, MostRows) * RowH + (_listed.Count > MostRows ? 20 : 0);
     }
 
     void DrawInCorner(MeitouHudContext hud, IMeitouCanvas canvas)
@@ -120,10 +120,12 @@ sealed class RaidPanel(ModContext context)
     void Rows(IMeitouCanvas canvas, UiRect plate)
     {
         float s = canvas.Scale;
+        Look.Heading(canvas, "Raids and visitors", plate.X + Pad * s, plate.Y + 8 * s);
+        plate = new UiRect(plate.X, plate.Y + HeadH * s, plate.Width, plate.Height - HeadH * s);
         int rows = Math.Min(_listed.Count, MostRows), more = _listed.Count - rows;
         for (int i = 0; i < rows; i++)
         {
-            if (i > 0) canvas.Rule(plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s, soft: true);
+            canvas.Rule(plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s, soft: true);
             Row(canvas, _listed[i], _manyTowns, plate.X + Pad * s, plate.Y + i * RowH * s, plate.Width - 2 * Pad * s);
         }
         if (more > 0) canvas.Text($"and {more} more", plate.X + Pad * s, plate.Y + (rows * RowH + 2) * s, 11, canvas.Tokens.GreyedBright);

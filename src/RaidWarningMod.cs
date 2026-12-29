@@ -11,6 +11,7 @@ public sealed class RaidWarningMod : IMod
 
     public void Initialize(ModContext context)
     {
+        Look.Warm();
         context.AddSettings(Settings);
         context.AddSystem("raidwarning", build => new RaidSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
         var panel = new RaidPanel(context);
