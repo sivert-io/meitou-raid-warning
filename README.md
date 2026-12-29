@@ -44,7 +44,7 @@ Needs the .NET 11 SDK. Run `.\build.ps1`. It builds the mod and copies it to Ken
 
 **1. Look in the top right corner.** There's nothing to open. The list shows up when somebody is heading for your base. The time is in-game time. Hold the mouse over it to see how long that is in real minutes.
 
-![24 people from the south, here in 2 hours](images/rw_1_list.jpg)
+![30 people from the south, here in 2 hours](images/rw_1_list.jpg)
 
 **2. See them before they leave.** Raids are in the list before they set off. You don't see how many they are until they're on the road.
 
