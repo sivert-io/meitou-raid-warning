@@ -5,6 +5,7 @@ Shows who's coming to your base, how many there are and when they get there.
 
 [img]https://raw.githubusercontent.com/sivert-io/meitou-raid-warning/main/images/rw_1_list.jpg[/img]
 
+[url=https://mods.sivert.io/raid-warning][img]https://raw.githubusercontent.com/sivert-io/meitou-work-manager/main/images/guide.jpg[/img][/url]
 [b]For more details, pictures and help, visit [url=https://mods.sivert.io/raid-warning]mods.sivert.io/raid-warning[/url][/b]
 
 [hr][/hr]
