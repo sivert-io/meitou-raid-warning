@@ -20,7 +20,7 @@ sealed record RaidView(IReadOnlyList<Visit> Visits, bool ManyTowns)
 }
 
 // Reads who is on the way to the player's towns and works out when they get there. It only looks, and changes nothing in the world
-sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSystem, IWorldReady
+sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSystem, IWorldReady, ISnapshotSource
 {
     const int LookEveryTicks = 30;
     const double PaceHours = 0.5;       // how far back their pace is measured once they walk for real
@@ -38,6 +38,11 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     readonly Dictionary<string, float> _trips = [];     // the road length of a planned raid, found once
     long _next;
     bool _failed;
+
+    object? ISnapshotSource.Publish(World world) => Coop<RaidView>.Send(Published);
+
+    // On a player's side of a shared game
+    internal static void Receive(WorldSnapshot snapshot) => Coop<RaidView>.Receive(snapshot, got => Published = got);
 
     public void Ready(World world, bool fromSave)
     {
