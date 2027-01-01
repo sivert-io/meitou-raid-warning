@@ -19,8 +19,14 @@ sealed record RaidView(IReadOnlyList<Visit> Visits, bool ManyTowns)
     public static readonly RaidView Empty = new([], false);
 }
 
+// One simulation side for each clan
+sealed class RaidClans(Func<RaidSystem> make) : PerClan<RaidView>(make)
+{
+    protected override object Send(List<(int Clan, RaidView View)> all) => Coop<RaidView>.Send(all);
+}
+
 // Reads who is on the way to the player's towns and works out when they get there. It only looks, and changes nothing in the world
-sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSystem, IWorldReady, ISnapshotSource
+sealed class RaidSystem(PopulationSystem? population, string folder) : IClanBrain<RaidView>
 {
     const int LookEveryTicks = 30;
     const double PaceHours = 0.5;       // how far back their pace is measured once they walk for real
@@ -39,10 +45,20 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     long _next;
     bool _failed;
 
-    object? ISnapshotSource.Publish(World world) => Coop<RaidView>.Send(Published);
+    public RaidView Shown => Published;
+
+    object IClanBrain<RaidView>.Blank => RaidView.Empty;
+
+    object IClanBrain<RaidView>.Screen
+    {
+        get => Shown;
+        set => Put((RaidView)value);
+    }
 
     // On a player's side of a shared game
-    internal static void Receive(WorldSnapshot snapshot) => Coop<RaidView>.Receive(snapshot, got => Published = got);
+    internal static void Receive(WorldSnapshot snapshot) => Coop<RaidView>.Receive(snapshot, Put);
+
+    static void Put(RaidView got) => Published = got;
 
     public void Ready(World world, bool fromSave)
     {
@@ -68,7 +84,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
 
     RaidView Look(World world, PopulationSystem raids)
     {
-        int me = world.Player.Faction;
+        int me = Clan.Faction;
         var visits = new List<Visit>();
         var seen = new HashSet<string>();
         foreach (var war in raids.Wars)
@@ -185,7 +201,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
     {
         var table = world.Characters;
         for (int slot = 0; slot < table.HighWater; slot++)
-            if (table.Cold(slot) is { IsPlayer: true, DiedTick: < 0 } && Vector3.DistanceSquared(table.Next[slot].Position, at) < CameraReach * CameraReach) return true;
+            if (Clan.Ours(world, slot) is { IsPlayer: true, DiedTick: < 0 } && Vector3.DistanceSquared(table.Next[slot].Position, at) < CameraReach * CameraReach) return true;
         return false;
     }
 
@@ -197,7 +213,7 @@ sealed class RaidSystem(PopulationSystem? population, string folder) : ITickSyst
 
     void Test(World world)
     {
-        if (population is null || world.Buildings.Towns.FirstOrDefault(t => t.Owner == world.Player.Faction) is not { } town) return;
+        if (population is null || world.Buildings.Towns.FirstOrDefault(t => t.Owner == Clan.Faction) is not { } town) return;
         var target = CampaignTown.OfPlayer(town.Number);
         void Say(string line) => File.AppendAllText(Path.Combine(folder, "test.txt"), line + "\n");
         if (_started < 0)

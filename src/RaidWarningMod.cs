@@ -14,7 +14,11 @@ public sealed class RaidWarningMod : IMod
         Look.Warm();
         context.AddSettings(Settings);
         context.RegisterSnapshotExtra("raidwarning.view", new SharedCodec<RaidView>());
-        context.AddSystem("raidwarning", build => new RaidSystem(build.Find<PopulationSystem>(), context.Folder), SystemAnchor.End);
+        context.AddSystem("raidwarning", build =>
+        {
+            var population = build.Find<PopulationSystem>();
+            return new RaidClans(() => new RaidSystem(population, context.Folder));
+        }, SystemAnchor.End);
         context.AddFrame(frame => RaidSystem.Receive(frame.Snapshot));
         var panel = new RaidPanel(context);
         context.AddFrame(panel.Frame);
